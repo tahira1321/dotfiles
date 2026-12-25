@@ -81,3 +81,4 @@ fi
 
 # Activate mise (Version manager for Neovim, Java, Python, Node, etc.)
 eval "$(~/.local/bin/mise activate bash)"
+alias sync-wezterm="cp /mnt/c/Users/takuy/.wezterm.lua ~/dotfiles/wezterm/.wezterm.lua"
