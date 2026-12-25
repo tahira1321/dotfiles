@@ -82,3 +82,21 @@ fi
 # Activate mise (Version manager for Neovim, Java, Python, Node, etc.)
 eval "$(~/.local/bin/mise activate bash)"
 alias sync-wezterm="cp /mnt/c/Users/takuy/.wezterm.lua ~/dotfiles/wezterm/.wezterm.lua"
+
+# --------------------------------------------------
+# Auto-switch Prompt Theme by Directory (Work / Personal)
+# --------------------------------------------------
+set_dynamic_prompt() {
+    case "$PWD" in
+        "$HOME/work"*)
+            PS1='\[\033[01;31m\][WORK]\[\033[00m\] \[\033[01;33m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+            ;;
+        "$HOME/personal"*)
+            PS1='\[\033[01;36m\][PERSONAL]\[\033[00m\] \[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+            ;;
+        *)
+            PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+            ;;
+    esac
+}
+PROMPT_COMMAND=set_dynamic_prompt
