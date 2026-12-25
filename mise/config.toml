@@ -1,0 +1,6 @@
+[tools]
+fd = "latest"
+fzf = "latest"
+lazygit = "latest"
+neovim = "latest"
+ripgrep = "latest"
