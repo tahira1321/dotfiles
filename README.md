@@ -84,3 +84,55 @@ cd ~/dotfiles && git add . && git commit -m "Update config" && git push
 * `d` : `docker`
 * `lg` : `lazygit`
 * `open` : `explorer.exe`（現在のWSLフォルダをWindowsのエクスプローラーで開く）
+
+## 5. 言語別セットアップ手順（mise ＆ LazyVim）
+
+環境をクリーンに保つため、言語ランタイムは原則として**各プロジェクトのディレクトリ内**で `mise use` を実行して導入します（`mise.toml` が生成され、そのフォルダに入った時だけ有効になります）。
+
+### 1. Java（JDK 25 / Eclipse Temurin）
+学習（Java Silver対策等）やバックエンド開発用の環境です。
+
+* **言語の導入と確認**
+  ```bash
+  mkdir -p ~/personal/study/java-practice && cd ~/personal/study/java-practice
+  mise use java@temurin-25
+  java -version && javac -version
+  ```
+* **LazyVim での補完（LSP）有効化**
+  1. `nvim` を起動し、`:LazyExtras` を実行します。
+  2. 一覧から `lang.java` を探して `x` キーで有効化し、Neovim を再起動します（自動で `jdtls` 等が導入されます）。
+
+---
+
+### 2. Python（バックエンド・データ処理・Django等）
+`mise` の機能を使い、フォルダ移動と同時に仮想環境（`.venv`）を自動作成・有効化します。
+
+* **言語の導入と仮想環境の自動化**
+  ```bash
+  mkdir -p ~/work/python-app && cd ~/work/python-app
+  mise use python@3.12
+  ```
+  生成された `mise.toml` に以下を追記すると、次回から `cd` するだけで `.venv` が自動有効化されます。
+  ```toml
+  [env]
+  _.python.venv = { path = ".venv", create = true }
+  ```
+* **LazyVim での補完（LSP）有効化**
+  1. `nvim` を起動し、`:LazyExtras` から `lang.python` を有効化して再起動します（`pyright` / `ruff` 等が導入されます）。
+
+---
+
+### 3. React / TypeScript（フロントエンド・Webアプリ）
+Node.js（LTS版）を導入し、Vite 等でモダンなフロントエンド環境を構築します。
+
+* **言語の導入とプロジェクト作成**
+  ```bash
+  mkdir -p ~/work/frontend-app && cd ~/work/frontend-app
+  mise use node@lts
+  # Vite で React + TypeScript プロジェクトを作成する場合
+  npm create vite@latest . -- --template react-ts
+  npm install
+  ```
+* **LazyVim での補完（LSP）有効化**
+  1. `nvim` を起動し、`:LazyExtras` から `lang.typescript` と `formatting.prettier` を有効化して再起動します。
+
