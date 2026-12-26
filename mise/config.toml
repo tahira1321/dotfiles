@@ -1,6 +1,9 @@
 [tools]
 fd = "latest"
 fzf = "latest"
+java = "temurin-25"
 lazygit = "latest"
 neovim = "latest"
+node = "lts"
+python = "latest"
 ripgrep = "latest"
